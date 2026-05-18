@@ -19,6 +19,7 @@ import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.ToggleButton;
@@ -81,7 +82,7 @@ public class VoskActivity extends Activity implements
     }
 
     private void initModel() {
-        StorageService.unpack(this, "model-en-us", "model",
+        StorageService.unpack(this, "vosk-model-small-ja-0.22", "model",
                 (model) -> {
                     this.model = model;
                     setUiState(STATE_READY);
@@ -122,11 +123,13 @@ public class VoskActivity extends Activity implements
 
     @Override
     public void onResult(String hypothesis) {
+        Log.v("VOICE", "onResult: " + hypothesis);
         resultView.append(hypothesis + "\n");
     }
 
     @Override
     public void onFinalResult(String hypothesis) {
+        Log.v("VOICE", "onFinalResult: " + hypothesis);
         resultView.append(hypothesis + "\n");
         setUiState(STATE_DONE);
         if (speechStreamService != null) {
@@ -136,6 +139,7 @@ public class VoskActivity extends Activity implements
 
     @Override
     public void onPartialResult(String hypothesis) {
+        Log.v("VOICE", "onPartialResult: " + hypothesis);
         resultView.append(hypothesis + "\n");
     }
 
