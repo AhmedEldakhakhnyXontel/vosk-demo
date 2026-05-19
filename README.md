@@ -7,3 +7,5 @@ Check the [releases](https://github.com/alphacep/vosk-android-demo/releases) for
 ## Documentation
 
 For documentation and instructions please visit the [Vosk Website](https://alphacephei.com/vosk/android).
+
+FYI models-repo is directory tha contain models that are unlinked in assets.

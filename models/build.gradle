@@ -19,7 +19,7 @@ android {
 
 tasks.register('genUUID') {
     def uuid = UUID.randomUUID().toString()
-    def odir = file("$buildDir/generated/assets/vosk-model-small-ja-0.22")
+    def odir = file("$buildDir/generated/assets/vosk-model-ar-mgb2-0.4")
     def ofile = file("$odir/uuid")
     doLast {
         mkdir odir

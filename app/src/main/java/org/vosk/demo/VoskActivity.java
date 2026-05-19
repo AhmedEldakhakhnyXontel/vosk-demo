@@ -82,7 +82,7 @@ public class VoskActivity extends Activity implements
     }
 
     private void initModel() {
-        StorageService.unpack(this, "vosk-model-small-ja-0.22", "model",
+        StorageService.unpack(this, "vosk-model-ar-mgb2-0.4", "model",
                 (model) -> {
                     this.model = model;
                     setUiState(STATE_READY);
